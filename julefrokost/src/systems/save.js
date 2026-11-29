@@ -44,6 +44,27 @@ export function hasName() { return !!load().name; }
 
 export function reset() { mem = blank(); persist(); }
 
+/** Ny spiller på samme telefon: navn, fisker, baner og point slettes, og der kommer et nyt pid.
+ *  Lyd og svaret om nyhedsbrevet hører til telefonen og bliver. Den gamle plads på listen bliver liggende. */
+export function newPlayer() {
+  const old = load();
+  mem = { ...blank(), mute: !!old.mute };
+  if (old.newsletter) mem.newsletter = old.newsletter;
+  persist();
+}
+
+/** Det, profilkortet på forsiden viser. null, hvis der ikke er en spiller endnu. */
+export function summary(levelCount) {
+  const s = load();
+  if (!s.name) return null;
+  const p = s.progress;
+  const total = Object.values(p.best || {}).reduce((a, b) => a + (b | 0), 0);
+  return {
+    name: s.name, fisher: s.fisher, total, done: !!p.done,
+    level: Math.min(levelCount, Math.max(1, p.unlocked | 0)),
+  };
+}
+
 /** Rabatkoden fra hemmeligheden, hvis spilleren har fået en: { code, email, sent }. */
 export function claim() { return load().claim || null; }
 export function setClaim(c) { load().claim = c; persist(); }
