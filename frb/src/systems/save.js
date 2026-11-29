@@ -45,3 +45,23 @@ export function setName(name) { load().name = name; persist(); }
 export function hasName() { return !!load().name && !!load().country; }
 
 export function reset() { mem = blank(); persist(); }
+
+/** Ny spiller på samme telefon: navn, løber, hold, baner og point slettes, og der kommer et nyt pid.
+ *  Lyden hører til telefonen og bliver. Den gamle plads på listen bliver liggende. */
+export function newPlayer() {
+  const old = load();
+  mem = { ...blank(), mute: !!old.mute };
+  persist();
+}
+
+/** Det, profilkortet på startskærmen viser. null, hvis der ikke er en spiller endnu. */
+export function summary(levelCount) {
+  const s = load();
+  if (!hasName()) return null;
+  const p = s.progress;
+  const total = Object.values(p.best || {}).reduce((a, b) => a + (b | 0), 0);
+  return {
+    name: s.name, runner: s.runner, country: s.country, total, done: !!p.done,
+    level: Math.min(levelCount, Math.max(1, p.unlocked | 0)),
+  };
+}

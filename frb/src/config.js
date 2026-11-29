@@ -1,7 +1,7 @@
 // Fælles konstanter. Alt, der skal justeres på spilfølelsen, står i TUNING.
 // Nå julefrokosten (FRB+) er en kopi af Late for the Party (Deloitte-spillet) med FRB+ tema og afdelingskamp.
 
-export const VERSION = '0.1.1';
+export const VERSION = '0.1.2';
 export const TITLE = 'Nå julefrokosten';
 
 // Spillets interne opløsning. Skaleres op til skærmen med skarpe pixels.

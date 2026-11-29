@@ -1,7 +1,7 @@
 // Fælles konstanter. Alt, der skal justeres på spilfølelsen, står i TUNING.
 // Late for the Party bygger på motoren fra Julefrokost på Amager (v0.11).
 
-export const VERSION = '0.1.0';
+export const VERSION = '0.1.1';
 
 // Spillets interne opløsning. Skaleres op til skærmen med skarpe pixels.
 export const GAME_W = 640;
