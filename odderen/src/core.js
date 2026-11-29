@@ -6,7 +6,7 @@
    tekst/UI i 640x360 (OD.b).
    ============================================================ */
 (()=>{'use strict';
-const OD=window.OD={VERSION:'V1.0'};
+const OD=window.OD={VERSION:'V1.1'};
 const W=640,H=360,AW=320,AH=180;
 const mkc=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,w|0);c.height=Math.max(1,h|0);return c};
 const stage=document.getElementById('stage'),cv=document.getElementById('c'),sx=cv.getContext('2d');
@@ -128,6 +128,8 @@ function load(){try{const s=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');i
  if(s.wear)for(const sl of['head','face','neck','belly']){const id=s.wear[sl];st.wear[sl]=id&&ITEM[id]&&st.owned.includes(id)?id:null}}catch(e){}}
 const save=()=>{try{localStorage.setItem(SAVE_KEY,JSON.stringify({name:st.name,otter:st.otter,prog:st.prog,plast:st.plast,freed:st.freed,mute:st.mute,shells:st.shells,owned:st.owned,wear:st.wear,ended:st.ended}))}catch(e){}};
 const isTouch=(()=>{try{return matchMedia('(pointer:coarse)').matches}catch(e){return false}})();
+/* ny spiller på samme telefon: alt nulstilles undtagen lyd */
+function newPlayer(){Object.assign(st,{name:'',otter:0,prog:{},plast:0,freed:0,sel:0,kb:false,shells:0,owned:[],wear:{head:null,face:null,neck:null,belly:null},ended:false});save()}
 const nm=()=>st.name.trim();
 const nmSay=()=>{const n=nm();return n?n.split(' ').map(w=>w.charAt(0)+w.slice(1).toLowerCase()).join(' '):''};
 
@@ -146,7 +148,7 @@ function say(t){OD.lastSay=t;if(!voiceOK()||!t||OD.manual)return;try{speechSynth
 function toggleMute(){st.mute=!st.mute;save();if(st.mute){try{speechSynthesis.cancel()}catch(e){}}else sfx.ui()}
 
 /* ---------- skærme ----------
-   OD.screen('navn',{enter(),update(dt),draw(t),key(k,e),swipe(d),tapFree(x,y)}) */
+   OD.screen('navn',{enter(),update(dt),draw(t),key(k,e),swipe(d),tapFree(x,y),press(x,y),release()}) */
 const screens={};
 let scr='title',fade=0,fadeDir=0,nextScr=null,time=0;
 function go(s,fn){if(nextScr)return;nextScr={s,fn};fadeDir=1;sfx.ui()}
@@ -164,11 +166,11 @@ function fit(){const vw=innerWidth,vh=innerHeight;rot=isTouch&&vh>vw*1.05;const 
 addEventListener('resize',fit);fit();
 function logical(e){const dx=e.clientX-innerWidth/2,dy=e.clientY-innerHeight/2;const lx=rot?dy:dx,ly=rot?-dx:dy;return{x:lx/scale+W/2,y:ly/scale+H/2}}
 const cur=()=>screens[scr]||{};
-addEventListener('pointerdown',e=>{audioInit();const p=logical(e);ptr={x:p.x,y:p.y,moved:false,swiped:false};e.preventDefault()},{passive:false});
+addEventListener('pointerdown',e=>{audioInit();const p=logical(e);ptr={x:p.x,y:p.y,moved:false,swiped:false};const S=cur();if(S.press)S.press(p.x,p.y);e.preventDefault()},{passive:false});
 /* ét baneskift pr. swipe, uanset hvor langt fingeren trækkes */
 addEventListener('pointermove',e=>{if(!ptr)return;const p=logical(e);const S=cur();if(S.swipe&&!ptr.swiped&&(!S.canSwipe||S.canSwipe())){const dy=p.y-ptr.y;if(Math.abs(dy)>18&&Math.abs(dy)>Math.abs(p.x-ptr.x)){S.swipe(dy<0?-1:1);ptr.swiped=true}}if(Math.hypot(p.x-ptr.x,p.y-ptr.y)>12)ptr.moved=true;e.preventDefault()},{passive:false});
-addEventListener('pointerup',()=>{if(ptr&&!ptr.swiped&&!ptr.moved)tap(ptr.x,ptr.y);ptr=null});
-addEventListener('pointercancel',()=>{ptr=null});
+addEventListener('pointerup',()=>{const S=cur();if(S.release)S.release();if(ptr&&!ptr.swiped&&!ptr.moved)tap(ptr.x,ptr.y);ptr=null});
+addEventListener('pointercancel',()=>{const S=cur();if(S.release)S.release();ptr=null});
 addEventListener('contextmenu',e=>e.preventDefault());
 function tap(x,y){if(fadeDir)return;for(let i=zones.length-1;i>=0;i--){const z=zones[i];if(x>=z.x&&x<z.x+z.w&&y>=z.y&&y<z.y+z.h){z.fn(x,y);return}}const S=cur();if(S.tapFree)S.tapFree(x,y)}
 addEventListener('keydown',e=>{audioInit();if(fadeDir)return;const S=cur();if(S.key)S.key(e.key,e)});
@@ -180,7 +182,7 @@ function loop(ts){const dt=Math.min(.05,(ts-last)/1000||0);last=ts;if(!OD.manual
 function boot(){load();requestAnimationFrame(loop)}
 
 Object.assign(OD,{W,H,AW,AH,mkc,a,b,art,buf,cv,R,rr,hex,BAYER,mod,clamp,rng,ell,line,gradV,outl,sp,draw,wrap,
- DARK,INK,YEL,GOLD,GREEN,RED,F,measure,T,P,frame,ICONDEF,icon,ic,Z,btn,st,save,load,isTouch,nm,nmSay,
+ DARK,INK,YEL,GOLD,GREEN,RED,F,measure,T,P,frame,ICONDEF,icon,ic,Z,btn,st,save,load,newPlayer,isTouch,nm,nmSay,
  audioInit,beep,sfx,voiceOK,say,toggleMute,screens,screen:(n,o)=>{screens[n]=o},go,tick,render,blit,fit,tap,boot});
 Object.defineProperties(OD,{scr:{get:()=>scr},time:{get:()=>time},fading:{get:()=>!!fadeDir},rot:{get:()=>rot}});
 })();

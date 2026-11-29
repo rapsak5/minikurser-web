@@ -6,7 +6,7 @@
    ============================================================ */
 (()=>{'use strict';
 const OD=window.OD;
-const {W,H,AW,AH,a,b,R,rr,mod,rng,measure,T,P,frame,ic,Z,btn,wrap,DARK,YEL,GOLD,st,save,sfx,say,voiceOK,nm,go,blit,SPR,BG,WIN,OV,ITEMS,WICON,GC,otterSwim,otterBack,drawAcc,hand}=OD;
+const {W,H,AW,AH,a,b,R,rr,mod,rng,measure,T,P,frame,ic,Z,btn,wrap,DARK,YEL,GOLD,RED,st,save,sfx,say,voiceOK,nm,go,blit,SPR,BG,WIN,OV,ITEMS,WICON,GC,otterSwim,otterBack,drawAcc,hand}=OD;
 const LV=OD.LEVELS,WORLDS=OD.WORLDS.map(w=>w.name),WCOL=OD.WORLDS.map(w=>w.col),WDARK=OD.WORLDS.map(w=>w.dark);
 const GLOBE=OD.makeGlobe(LV);
 const TITLE_W={c:'#ffffff',o:'#151a3c',ow:3,sh:3,b:2},TITLE_Y={c:GOLD,o:'#2a2408',ow:3,sh:3,b:2};
@@ -16,10 +16,52 @@ function footer(){P(6,336,206,20,'rgba(10,14,36,.8)',6);T('BYGGET AF MINIKURSER.
 function tagLine(y){const w1=measure('DEN BLÅ PLANET'),w2=measure('PRÆSENTERER'),tw=w1+10+w2;P((W-tw)/2-12,y-7,tw+24,21,'rgba(18,24,58,.86)');T('DEN BLÅ PLANET',(W-tw)/2,y,{c:YEL});T('PRÆSENTERER',(W-tw)/2+w1+10,y,{c:'#fff'})}
 const starSum=()=>{let s=0;for(let i=0;i<9;i++)s+=st.prog[i]|0;return s};
 
-/* ============ STARTSKÆRM (godkendt) ============ */
+/* ============ STARTSKÆRM (godkendt) ============
+   Første gang: tryk for at dykke ned. Har telefonen en odder i forvejen, viser
+   startskærmen et profilkort: odderen, navnet, banerne og stjernerne. Tryk spiller
+   videre. Ny odder kræver, at man holder den røde knap nede (så det ikke sker ved et uheld). */
 const TRASH=[{s:SPR.bottle,x:88,y:161},{s:SPR.rings,x:120,y:167},{s:SPR.bag,x:238,y:158},{s:SPR.can,x:272,y:161}];
+const hasPlayer=()=>!!nm()||Object.keys(st.prog).length>0||st.plast>0;
+const HOLD={x:200,y:206,w:240,h:44,sec:1.5};
+const conf={open:false,t0:0,done:false};
+const inHold=(x,y)=>x>=HOLD.x&&x<HOLD.x+HOLD.w&&y>=HOLD.y&&y<HOLD.y+HOLD.h;
+function contGame(){if(!conf.open)go('map')}
+function askNew(){conf.open=true;conf.t0=0;conf.done=false;sfx.ui();say('Vil du starte forfra med en ny odder? Så bliver dine stjerner og skaller slettet. Hold fingeren på den røde knap. Eller tryk tilbage.')}
+function closeNew(){conf.open=false;conf.t0=0;sfx.ui()}
+function drawProfile(t){
+ frame(110,232,420,92,'#c89a2a','#141c40',14);R(b,124,235,392,2,'rgba(255,255,255,.18)');
+ const sw=otterSwim(st.otter,(t*7|0)%4),oy=250+Math.round(Math.sin(t*1.8)*2);
+ rr(b,122,244,118,68,10,'#1d2a5a');b.drawImage(sw,127,oy,sw.width*2,sw.height*2);drawAcc(b,'swim',127,oy,2);
+ T(nm()||'DIN ODDER',252,246,{s:2});
+ const next=LV.findIndex((l,i)=>!(st.prog[i]>0));
+ for(let i=0;i<9;i++){const w=LV[i].w,x=252+i*20+w*6,y=268,done=st.prog[i]>0;
+  if(i===next&&(t*3|0)%2===0)rr(b,x-2,y-2,20,20,6,YEL);
+  rr(b,x,y,16,16,5,done?WCOL[w]:'#2c3352');
+  if(done)b.drawImage(SPR.star,x+3,y+3,11,11);else if(i===next)ic('play',x+5,y+3,1,'#fff')}
+ b.drawImage(SPR.star,252,294,22,22);T(starSum()+'/27',280,300,{s:2,c:YEL});
+ b.drawImage(SPR.shell,354,296,24,20);T(String(st.shells),384,300,{s:2});
+ btn(452,248,64,62,{icon:'play',isc:4,fn:contGame});
+ hand(500,300+Math.abs(Math.sin(t*4))*-6)}
+function drawConfirm(t){
+ Z(0,0,W,H,()=>{});R(b,0,0,W,H,'rgba(6,10,28,.78)');
+ frame(130,40,380,276,YEL,'#141c40',16);
+ T('NY ODDER?',W/2,58,{s:3,a:'c',c:YEL,o:DARK});
+ const sw=otterSwim(st.otter,0);b.drawImage(sw,186,104,sw.width*2,sw.height*2);drawAcc(b,'swim',186,104,2);
+ ic('right',318,112,3,'#fff');ic('replay',372,104,4,'#fff');
+ T('STJERNER, SKALLER OG BANER',W/2,166,{a:'c',c:'#e4eaff'});T('PÅ DENNE TELEFON BLIVER SLETTET.',W/2,180,{a:'c',c:'#e4eaff'});
+ const f=conf.t0?Math.min(1,(t-conf.t0)/HOLD.sec):0;
+ rr(b,HOLD.x,HOLD.y+3,HOLD.w,HOLD.h,10,'#070a1e');frame(HOLD.x,HOLD.y,HOLD.w,HOLD.h,'#5a1018','#2a1020',10);
+ if(f>0)rr(b,HOLD.x+2,HOLD.y+2,Math.max(8,(HOLD.w-4)*f),HOLD.h-4,8,RED);
+ const lw=measure('HOLD NEDE',2),iw=13*2;ic('replay',W/2-(lw+iw+10)/2,HOLD.y+9,2,'#fff');T('HOLD NEDE',W/2-(lw+iw+10)/2+iw+10,HOLD.y+15,{s:2});
+ Z(HOLD.x,HOLD.y,HOLD.w,HOLD.h,()=>{});
+ if(!conf.t0)hand(HOLD.x+HOLD.w-20,HOLD.y+36+Math.abs(Math.sin(t*4))*-6);
+ btn(250,266,140,32,{icon:'back',label:'TILBAGE',on:false,fn:closeNew})}
 OD.screen('title',{
+ update(){if(!conf.open||!conf.t0||conf.done)return;if(OD.time-conf.t0>=HOLD.sec){conf.done=true;conf.open=false;conf.t0=0;OD.newPlayer();sfx.win();go('select')}},
+ press(x,y){if(conf.open&&inHold(x,y)){conf.t0=OD.time;sfx.move()}},
+ release(){if(!conf.done)conf.t0=0},
  draw(t){
+  const prof=hasPlayer();
   a.drawImage(BG.title,0,0);
   const gx=mod(t*13,400)-40;a.drawImage((t*5|0)%2?SPR.gullA:SPR.gullB,Math.round(gx),Math.round(86+Math.sin(t*1.3)*3));
   TRASH.forEach((o,i)=>a.drawImage(o.s,o.x,o.y+Math.round(Math.sin(t*1.5+i*1.7))));
@@ -33,14 +75,21 @@ OD.screen('title',{
   const num=(128406+st.plast).toLocaleString('da-DK').replace(/[^0-9]/g,'.');
   const l1='PLAST SAMLET OP AF ALLE SPILLERE',w1=measure(l1),w2=measure(num+' STK.'),tw=w1+12+w2;
   P((W-tw)/2-14,142,tw+28,22,'rgba(26,28,60,.82)');T(l1,(W-tw)/2,149);T(num+' STK.',(W-tw)/2+w1+12,149,{c:YEL});
-  const wb=WORLDS.map((lab,i)=>measure(lab)+WICON[i].width*2+28);let cx=Math.round((W-wb.reduce((s,v)=>s+v,0)-24)/2);
-  WORLDS.forEach((lab,i)=>{const w=wb[i],s=WICON[i];frame(cx,246,w,38,'#8a5a1e',WDARK[i],11);R(b,cx+11,248,w-22,2,WCOL[i]);
-   b.drawImage(s,cx+9,Math.round(265-s.height+Math.sin(t*2+i*2)*.6),s.width*2,s.height*2);T(lab,cx+17+s.width*2,262);cx+=w+12});
-  P(170,292,300,30,'rgba(14,20,50,.86)',10);if((t*1.6|0)%3!==2)T('TRYK FOR AT DYKKE NED',W/2,300,{s:2,a:'c'});
-  hand(446,308+Math.abs(Math.sin(t*4))*-6);
-  footer();Z(0,0,W,H,()=>go('select'));
-  soundBtn(W-56,10)},
- key(k){if(k==='Enter'||k===' ')go('select')}
+  if(prof){
+   footer();Z(0,0,W,H,contGame);
+   drawProfile(t);
+   btn(430,330,100,24,{icon:'replay',label:'NY',on:false,sc:1,isc:1,fn:askNew});
+  }else{
+   const wb=WORLDS.map((lab,i)=>measure(lab)+WICON[i].width*2+28);let cx=Math.round((W-wb.reduce((s,v)=>s+v,0)-24)/2);
+   WORLDS.forEach((lab,i)=>{const w=wb[i],s=WICON[i];frame(cx,246,w,38,'#8a5a1e',WDARK[i],11);R(b,cx+11,248,w-22,2,WCOL[i]);
+    b.drawImage(s,cx+9,Math.round(265-s.height+Math.sin(t*2+i*2)*.6),s.width*2,s.height*2);T(lab,cx+17+s.width*2,262);cx+=w+12});
+   P(170,292,300,30,'rgba(14,20,50,.86)',10);if((t*1.6|0)%3!==2)T('TRYK FOR AT DYKKE NED',W/2,300,{s:2,a:'c'});
+   hand(446,308+Math.abs(Math.sin(t*4))*-6);
+   footer();Z(0,0,W,H,()=>go('select'));
+  }
+  soundBtn(W-56,10);
+  if(conf.open)drawConfirm(t)},
+ key(k){if(conf.open){if(k==='Escape')closeNew();return}if(k==='Enter'||k===' ')go(hasPlayer()?'map':'select')}
 });
 
 /* ============ VÆLG DIN ODDER (godkendt) ============ */
@@ -188,7 +237,7 @@ OD.screen('end',{
    window.__odder bruges af robotterne i tools/. Se README. */
 window.__odder={
  st,get g(){return OD.g},get scr(){return OD.scr},get fading(){return OD.fading},get xmas(){return OD.XMAS},get todo(){return OD.TODO.slice()},
- go,tap:OD.tap,fit:OD.fit,levels:LV,
+ go,tap:OD.tap,fit:OD.fit,levels:LV,get confirm(){return conf.open},
  /* start bane n (0 til 8), også selv om den er låst */
  start(n){startLevel(n,true)},
  /* slå den automatiske løkke fra og kør selv: step(dt) uden tegning, render() tegner ét billede */

@@ -196,11 +196,35 @@ const check = (name, ok, extra = '') => { console.log(`${ok ? 'ok  ' : 'FEJL'} $
   check('juleflaget kan tvinges med ?jul=1', (await ev(page, () => window.__odder.xmas)) === true);
   await sleep(300);
   await shot(page, 'xmas_title');
-  await tap(page, 320, 200); await waitScr(page, 'select'); await tap(page, 512, 202); await waitScr(page, 'map');
+  check('gem: startskærmen viser profilkortet', (await scr(page)) === 'title');
+  await tap(page, 320, 200);
+  check('gem: tryk spiller videre direkte til kortet', await waitScr(page, 'map'));
   await tap(page, 233 * 2, 55 * 2);
   check('gammelt gem: bane 2 er låst op', (await waitScr(page, 'play')) && (await G(page, 'g.li')) === 1);
   await sleep(4500);
   await shot(page, 'xmas_play');
+  await page.close();
+
+  // ---------- D: profilkort og ny odder ----------
+  const hold = async (page, gx, gy, ms) => { const p = await pt(page, gx, gy); await page.touchscreen.touchStart(p.x, p.y); await sleep(ms); await page.touchscreen.touchEnd(); await sleep(300); };
+  page = await newPage('?jul=0', undefined, { name: 'ALMA', otter: 1, prog: { 0: 3, 1: 2, 2: 1, 3: 3 }, plast: 140, mute: true, shells: 31, owned: ['crown'], wear: { head: 'crown' } });
+  await shot(page, 'profile_title');
+  await tap(page, 480, 342);
+  check('profil: NY åbner spørgsmålet', await ev(page, () => window.__odder.confirm));
+  await shot(page, 'profile_confirm');
+  await tap(page, 320, 228);
+  check('profil: et kort tryk sletter intet', (await G(page, "st.name==='ALMA'&&st.prog[3]===3")) && (await ev(page, () => window.__odder.confirm)));
+  await hold(page, 320, 228, 600);
+  check('profil: slip før tid sletter intet', await G(page, "st.name==='ALMA'&&st.shells===31"));
+  await tap(page, 320, 282);
+  check('profil: tilbage lukker spørgsmålet', !(await ev(page, () => window.__odder.confirm)) && (await scr(page)) === 'title');
+  await tap(page, 480, 342);
+  await hold(page, 320, 228, 1900);
+  check('profil: hold nede giver ny odder', await waitScr(page, 'select'));
+  check('profil: alt er nulstillet, lyden er bevaret', await G(page, "st.name===''&&Object.keys(st.prog).length===0&&st.shells===0&&st.plast===0&&st.owned.length===0&&st.mute===true"));
+  const saved = await ev(page, () => JSON.parse(localStorage.getItem('odderspil_v1')));
+  check('profil: det nulstillede er gemt', saved && saved.name === '' && Object.keys(saved.prog).length === 0);
+  await shot(page, 'profile_new');
   await page.close();
 
   if (errors.length) { failed++; console.log('KONSOL:'); for (const e of errors.slice(0, 20)) console.log('  ' + e); } else console.log('ok   ingen konsolfejl');
