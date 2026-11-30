@@ -1,6 +1,6 @@
 # Lydmanus: replikker til ElevenLabs
 
-Stemme: Isabella (voice_id gIfqD5jrnhkFu8ENVbXC, københavnsk, rolig), model eleven_v4. Kaspers valg 30/11 2026. 246 filer, lavet 30/11.
+Stemme: Isabella (voice_id gIfqD5jrnhkFu8ENVbXC, københavnsk, rolig), model eleven_v4. Kaspers valg 30/11 2026. 269 filer, lavet 30/11. Kopier af alle filer ligger på Google Drive.
 
 Hver linje: filnavn og teksten, som ElevenLabs læser. Hvor spillets tekst er anderledes (tal skrevet med bogstaver), står spillets tekst under. Spillet finder filen ud fra spillets tekst.
 
@@ -17,7 +17,7 @@ Hver linje: filnavn og teksten, som ElevenLabs læser. Hvor spillets tekst er an
 
 * Odderen: "Klar, Alma?" er nu "Klar?". "Du mangler 12 skaller" er nu "Du har ikke skaller nok endnu". Slutskærmen siger kun "Havet er reddet! Tak for hjælpen." (tallene står stadig på skærmen).
 * Kløvergården: "Velkommen tilbage, Alma" er nu "Velkommen tilbage". Mønter, kløverblade og m² læses ikke op som tal. "Du fik 35 mønter" er nu "Du fik mønter!".
-* Navne læses aldrig op (Kaspers beslutning 30/11): børnene skriver alt muligt. Otto siger "Hej! Jeg er Ormen Otto", landmanden siger "Hej!", og navnetastaturet siger ikke navnet.
+* Navne (Kaspers beslutning 30/11): de faste navne, vi selv har lavet, læses op med Isabella: Ormen Otto, navneforslagene Alma, Karl, Ida, Noah, Freja og Malik, gårdnavnene Kløvergården, Solgården, Bakkegården, Engly og Bigården, odderne, områderne og spillenes navne. Navne, børn eller voksne selv skriver, læses ikke op. Så siger Otto bare "Hej!", og landmanden siger "Hej!" uden "Jeg hedder".
 
 
 ## Odderen redder havet (111 filer)
@@ -137,7 +137,7 @@ Hver linje: filnavn og teksten, som ElevenLabs læser. Hvor spillets tekst er an
 * **od110.mp3** Sten. Havodderen bruger en sten som værktøj, når den skal åbne muslinger.
 * **od111.mp3** Flot! Nu har odderen en sten på.
 
-## Kløvergården (127 filer)
+## Kløvergården (150 filer)
 
 * **kg001.mp3** Vil du starte en ny gård? Så bliver din gård, dine mønter og dine kløverblade slettet. Hold fingeren på den røde knap. Eller tryk på krydset.
 * **kg002.mp3** Her er dine mønter, dine kløverblade og dine blomster.
@@ -185,6 +185,29 @@ Hver linje: filnavn og teksten, som ElevenLabs læser. Hvor spillets tekst er an
 * **kg044.mp3** Bladlus! Blomster lokker mariehøns til.
 * **kg045.mp3** Hej!
 * **kg046.mp3** Jeg er Ormen Otto. Tryk på marken.
+* **kg047.mp3** Alma
+* **kg048.mp3** Hej Alma!
+* **kg049.mp3** Jeg hedder Alma.
+* **kg050.mp3** Karl
+* **kg051.mp3** Hej Karl!
+* **kg052.mp3** Jeg hedder Karl.
+* **kg053.mp3** Ida
+* **kg054.mp3** Hej Ida!
+* **kg055.mp3** Jeg hedder Ida.
+* **kg056.mp3** Noah
+* **kg057.mp3** Hej Noah!
+* **kg058.mp3** Jeg hedder Noah.
+* **kg059.mp3** Freja
+* **kg060.mp3** Hej Freja!
+* **kg061.mp3** Jeg hedder Freja.
+* **kg062.mp3** Malik
+* **kg063.mp3** Hej Malik!
+* **kg064.mp3** Jeg hedder Malik.
+* **kg065.mp3** Kløvergården
+* **kg066.mp3** Solgården
+* **kg067.mp3** Bakkegården
+* **kg068.mp3** Engly
+* **kg069.mp3** Bigården
 * **kg070.mp3** Kløver.
 * **kg071.mp3** Du har ikke mønter nok til kløver.
 * **kg072.mp3** Hvede.

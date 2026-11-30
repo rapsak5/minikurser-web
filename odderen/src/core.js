@@ -146,7 +146,7 @@ try{if(window.Stemme&&window.STEMME_KLIP)OD.VOICE=window.Stemme({base:'lyd/',kli
 function pickVoice(){try{const v=speechSynthesis.getVoices();daVoice=v.find(x=>/^da/i.test(x.lang))||null}catch(e){daVoice=null}}
 try{if('speechSynthesis' in window){pickVoice();speechSynthesis.addEventListener('voiceschanged',pickVoice)}}catch(e){}
 const voiceOK=()=>!!(daVoice||OD.VOICE)&&!st.mute;
-function say(t){OD.lastSay=t;if(!voiceOK()||!t||OD.manual)return;if(OD.VOICE){try{speechSynthesis.cancel()}catch(e){}if(OD.VOICE.say(t))return}if(!daVoice)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=daVoice;u.lang=daVoice.lang;u.rate=.95;u.pitch=1.1;speechSynthesis.speak(u)}catch(e){}}
+function say(t){OD.lastSay=t;if(!voiceOK()||!t||OD.manual)return;if(OD.VOICE){OD.VOICE.say(t);return}if(!daVoice)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=daVoice;u.lang=daVoice.lang;u.rate=.95;u.pitch=1.1;speechSynthesis.speak(u)}catch(e){}}
 function toggleMute(){st.mute=!st.mute;save();if(st.mute){try{speechSynthesis.cancel()}catch(e){}if(OD.VOICE)OD.VOICE.stop()}else sfx.ui()}
 
 /* ---------- skærme ----------
