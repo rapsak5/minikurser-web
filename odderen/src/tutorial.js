@@ -21,7 +21,7 @@ OD.TUTORIALS.oresund=g=>{
  const sayFor=s=>s==='hvirvel'&&g.ready?SAY.ready:SAY[s];
  const advance=d=>{if(!g.adv)g.adv=d};
  function setStep(n){g.step=n;g.stepT=0;g.got=0;g.adv=0;g.nextAt=g.dist+30;const s=STEP[n];if(s==='fare')buildHaz();if(s==='slut')sfx.win();
-  if(s==='intro')say('Klar'+(nmSay()?', '+nmSay():'')+'? Hjælp odderen med at rydde op i Øresund.');else say(SAY[s])}
+  if(s==='intro')say('Klar? Hjælp odderen med at rydde op i Øresund.');else say(SAY[s])}
  function randLane(){let l;do{l=rnd()*3|0}while(l===g.lastLane&&rnd()<.75);g.lastLane=l;return l}
  function otherLane(){const o=[0,1,2].filter(l=>l!==g.lane);return o[rnd()*2|0]}
  const spawnPlast=(lane,dx=0)=>g.objs.push(OD.mkPlast(SLOTP[rnd()*4|0],lane,336+dx));

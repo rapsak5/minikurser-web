@@ -9,6 +9,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const STEMME = require('./stemme_hook.cjs'), stemmeLog = {};
 const puppeteer = require(process.env.PUPPETEER || 'puppeteer-core');
 
 const ROOT = path.resolve(__dirname, '..', '..');
@@ -38,7 +39,8 @@ const check = (name, ok, extra = '') => { console.log(`${ok ? 'ok  ' : 'FEJL'} $
     if (oldSave) await page.evaluateOnNewDocument((s) => { localStorage.setItem('odderspil_v1', s); }, JSON.stringify(oldSave));
     page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') errors.push(m.type() + ': ' + m.text()); });
     page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
-    page.on('requestfailed', (r) => errors.push('request: ' + r.url()));
+    page.on('requestfailed', (r) => { if (!/\/lyd\//.test(r.url())) errors.push('request: ' + r.url()); });
+    await STEMME.attach(page, stemmeLog);
     page.on('response', (r) => { if (r.status() >= 400 && !/favicon/.test(r.url())) errors.push('http ' + r.status() + ': ' + r.url()); });
     await page.goto(base + query, { waitUntil: 'load' });
     await page.waitForFunction(() => window.__odder && window.__odder.scr === 'title', { timeout: 20000 });
@@ -228,6 +230,7 @@ const check = (name, ok, extra = '') => { console.log(`${ok ? 'ok  ' : 'FEJL'} $
   await page.close();
 
   if (errors.length) { failed++; console.log('KONSOL:'); for (const e of errors.slice(0, 20)) console.log('  ' + e); } else console.log('ok   ingen konsolfejl');
+  STEMME.report(stemmeLog);
   await browser.close(); srv.close();
   console.log(failed ? `\n${failed} FEJL` : '\nALT GRØNT');
   process.exit(failed ? 1 : 0);

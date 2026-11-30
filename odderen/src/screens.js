@@ -179,7 +179,7 @@ OD.screen('map',{
 const shop={sel:null};
 function prevWear(){const w=Object.assign({},st.wear);if(shop.sel!=null){const it=ITEMS[shop.sel];w[it.slot]=it.id}return w}
 function shopPick(i){shop.sel=i;sfx.ui();say(ITEMS[i].say)}
-function buy(i){const it=ITEMS[i];if(st.owned.includes(it.id))return;if(st.shells<it.price){sfx.bad();say('Du mangler '+(it.price-st.shells)+' skaller. Spil en bane mere, så finder du flere.');return}
+function buy(i){const it=ITEMS[i];if(st.owned.includes(it.id))return;if(st.shells<it.price){sfx.bad();say('Du har ikke skaller nok endnu. Spil en bane mere, så finder du flere.');return}
  st.shells-=it.price;st.owned.push(it.id);st.wear[it.slot]=it.id;save();sfx.win();say('Flot! Nu har odderen '+it.sayName+' på.')}
 function wearToggle(i){const it=ITEMS[i];st.wear[it.slot]=st.wear[it.slot]===it.id?null:it.id;save();sfx.ui()}
 OD.screen('shop',{
@@ -216,7 +216,7 @@ OD.screen('shop',{
 
 /* ============ SLUTSKÆRM (efter bane 9) ============ */
 OD.screen('end',{
- enter(){st.ended=true;save();sfx.win();say('Havet er reddet! Tak for hjælpen'+(OD.nmSay()?', '+OD.nmSay():'')+'. Du har samlet '+st.plast+' stykker plastik og befriet '+st.freed+' dyr.')},
+ enter(){st.ended=true;save();sfx.win();say('Havet er reddet! Tak for hjælpen.')},
  draw(t){
   a.drawImage(BG.select,0,0);
   const fr=['fishA','cichlid','turtle','dolphin','cichlidB','flatfish'];fr.forEach((n,i)=>{const s=OD.S(n);a.drawImage(s,Math.round(mod(t*(14+i*3)+i*60,AW+60)-40),84+i*13+Math.round(Math.sin(t*2+i)*2))});

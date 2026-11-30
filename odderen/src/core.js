@@ -141,11 +141,13 @@ const sfx={pick(){beep(880,.06);beep(1320,.09,'square',.035,0,.06)},shell(){beep
  eat(){beep(520,.05,'triangle',.07);beep(390,.07,'triangle',.07,0,.05)},warn(){beep(330,.12,'square',.04);beep(330,.12,'square',.04,0,.2)},cp(){beep(660,.08,'triangle',.06);beep(990,.14,'triangle',.06,0,.08)},leak(){beep(300,.1,'triangle',.035,-80)}};
 /* oplæsning: kun når enheden har en dansk stemme */
 let daVoice=null;
+/* færdige lydfiler med Isabella (src/stemme.js og src/stemme-klip.js) */
+try{if(window.Stemme&&window.STEMME_KLIP)OD.VOICE=window.Stemme({base:'lyd/',klip:window.STEMME_KLIP})}catch(e){OD.VOICE=null}
 function pickVoice(){try{const v=speechSynthesis.getVoices();daVoice=v.find(x=>/^da/i.test(x.lang))||null}catch(e){daVoice=null}}
 try{if('speechSynthesis' in window){pickVoice();speechSynthesis.addEventListener('voiceschanged',pickVoice)}}catch(e){}
-const voiceOK=()=>!!daVoice&&!st.mute;
-function say(t){OD.lastSay=t;if(!voiceOK()||!t||OD.manual)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=daVoice;u.lang=daVoice.lang;u.rate=.95;u.pitch=1.1;speechSynthesis.speak(u)}catch(e){}}
-function toggleMute(){st.mute=!st.mute;save();if(st.mute){try{speechSynthesis.cancel()}catch(e){}}else sfx.ui()}
+const voiceOK=()=>!!(daVoice||OD.VOICE)&&!st.mute;
+function say(t){OD.lastSay=t;if(!voiceOK()||!t||OD.manual)return;if(OD.VOICE){try{speechSynthesis.cancel()}catch(e){}if(OD.VOICE.say(t))return}if(!daVoice)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=daVoice;u.lang=daVoice.lang;u.rate=.95;u.pitch=1.1;speechSynthesis.speak(u)}catch(e){}}
+function toggleMute(){st.mute=!st.mute;save();if(st.mute){try{speechSynthesis.cancel()}catch(e){}if(OD.VOICE)OD.VOICE.stop()}else sfx.ui()}
 
 /* ---------- skærme ----------
    OD.screen('navn',{enter(),update(dt),draw(t),key(k,e),swipe(d),tapFree(x,y),press(x,y),release()}) */

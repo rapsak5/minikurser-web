@@ -49,7 +49,7 @@ function newGame(li){const L=OD.LEVELS[li],Th=THEMES[L.theme]||DEFAULT,W0=OD.WOR
   if(L.boss){const kk={key:'key',plast:'plast',trap:'trap'}[L.boss.need];g.tot[kk]+=L.boss.goal}
   if(L.chase)g.gap=L.chase.start;
   g.cp=snap(0,150);g.cpI=0;
-  say('Klar'+(nmSay()?', '+nmSay():'')+'? '+(L.say||''))}
+  say('Klar? '+(L.say||''))}
  return g}
 function snap(x,dist){let si=0;while(si<g.spawns.length&&g.spawns[si].x<=x)si++;
  return{x,dist,si,n:g.spawns.length,plast:g.plast,shells:g.shells,freed:g.freed,eaten:g.eaten,keys:g.keys,leak:g.leak,score:g.score,meter:g.meter,tries:0,boss:g.boss?g.boss.hp:-1}}

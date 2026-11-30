@@ -139,6 +139,10 @@ Statiske ting (`bg`, lag med `make`, `ground`) tegnes én gang og gemmes. Tegn i
 
 `localStorage`, nøgle `odderspil_v1`. Formatet fra v0.4 læses stadig. `prog` er bedste stjerner pr. bane (indeks 0 til 8), `plast` er alt plastik samlet (bruges på forsiden), `freed` er alle dyr befriet.
 
+## Oplæsning med Isabella
+
+Replikkerne læses op med færdige lydfiler fra ElevenLabs (stemmen Isabella, eleven_v4), ikke telefonens stemme. `src/stemme.js` afspiller dem, og `src/stemme-klip.js` kobler tekst til fil. Filerne og manuskriptet ligger i `lyd/` (`lyd/LYDMANUS.md`). En replik deles i sætninger, og de stykker, der har en fil, spilles efter hinanden. Har intet en fil (fx et navn, barnet selv har skrevet), bruges telefonens stemme som før. Lyd slået fra stopper også filerne. `tools/test_stemme.cjs` tjekker, at alle replikker har en fil, og at en fil kan spilles.
+
 ## Test
 
 ```

@@ -16,6 +16,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const STEMME = require('./stemme_hook.cjs'), stemmeLog = {};
 const puppeteer = require(process.env.PUPPETEER || 'puppeteer-core');
 
 const ROOT = path.resolve(__dirname, '..', '..');
@@ -119,6 +120,7 @@ function simulate(level, until, maxSec, mode) {
   await page.setViewport({ width: 844, height: 390, deviceScaleFactor: 2, hasTouch: true, isMobile: true });
   page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') errors.push(m.type() + ': ' + m.text()); });
   page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
+  await STEMME.attach(page, stemmeLog);
   await page.goto(url, { waitUntil: 'load' });
   await page.waitForFunction(() => window.__odder && window.__odder.scr === 'title', { timeout: 20000 });
   const names = await page.evaluate(() => window.__odder.levels.map((l) => l.name));
@@ -147,6 +149,7 @@ function simulate(level, until, maxSec, mode) {
   const save = await page.evaluate(() => JSON.parse(localStorage.getItem('odderspil_v1') || '{}'));
   console.log(`gemt: prog ${JSON.stringify(save.prog)} plastik ${save.plast} dyr ${save.freed} skaller ${save.shells}`);
   if (errors.length) { failed++; console.log('KONSOL:'); for (const e of errors.slice(0, 20)) console.log('  ' + e); } else console.log('ok   ingen konsolfejl');
+  STEMME.report(stemmeLog);
   await browser.close(); srv.close();
   console.log(failed ? `\n${failed} FEJL` : '\nALT GRØNT');
   process.exit(failed ? 1 : 0);
