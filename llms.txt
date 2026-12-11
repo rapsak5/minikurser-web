@@ -22,6 +22,7 @@ Afklaring, design, produktion, test og levering. Udgangspunktet er spørgsmålet
 - [AI i arbejdet](https://ai-workshop.dk/): Workshops og kurser i ChatGPT, Claude og Copilot.
 - [Pharma og life science](https://pharmaconsulting.ai/): Generativ AI i regulerede miljøer, på engelsk.
 - [Video, podcast og streaming](https://berg-streaming.dk/): Kursusvideo, podcast og livestream.
+- [Læringsspil](https://pixellearning.dk/): Små pixelspil til mobilen, der lærer fra sig. Til børn, museer og virksomheder, uden app og login.
 
 ## Spørgsmål og svar
 - **Kan vi selv rette i kurset bagefter?** Ja. I kan få kildefilerne, så I selv kan rette tekster og billeder. Eller vi gør det for jer.

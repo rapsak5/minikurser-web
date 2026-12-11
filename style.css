@@ -79,6 +79,9 @@ section{padding:96px 0}
 
 /* Kort */
 .kort-raekke{display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:24px}
+.kort-raekke.fire{grid-template-columns:minmax(0,1fr)}
+@media (min-width:640px){.kort-raekke.fire{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1100px){.kort-raekke.fire{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .kort{background:var(--gra); border-radius:var(--radius); padding:34px; display:flex; flex-direction:column; gap:14px}
 .kort.hvid{background:var(--hvid)}
 .kort.navy{background:var(--navy); color:var(--hvid)}
