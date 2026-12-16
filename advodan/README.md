@@ -4,6 +4,8 @@ Ligger på https://minikurser.dk/advodan/. Oversigten er index.html. Undersidern
 
 Alt er bevidst skjult. Siderne har noindex og må ikke nævnes på forsiden, i sitemap.xml, llms.txt eller robots.txt. De gamle adresser på pixellearning.dk/advodan/ sender videre hertil.
 
+Filpakken ligger i filer/ og er lavet af de samme dokumenter. QR-programmet ligger kun som zip, så det ikke kan åbnes direkte på nettet. Briefingen i pakken er den offentlige udgave uden navne på medarbejdere.
+
 Videoen i pitchen ligger på Bunny Stream. Prisberegneren står i tilbud/index.html, og valget gemmes kun i linket (#v=...).
 
 ## Spillet
