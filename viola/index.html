@@ -19,7 +19,8 @@
   --mx:50%; --my:35%;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
 body{margin:0;background:var(--night);color:var(--ink);font:16px/1.6 var(--body);overflow-x:hidden}
 body.locked{overflow:hidden;height:100svh}
 img,svg,video{display:block;max-width:100%}
@@ -131,7 +132,7 @@ h1 em{font-style:italic;font-weight:400;background:linear-gradient(100deg,#fff 1
 @keyframes blink{50%{opacity:.3}}
 
 /* Hav med julebåd */
-.sea{position:relative;z-index:2;aspect-ratio:1200/360;min-height:210px;margin-top:10px}
+.sea{position:relative;z-index:2;width:100%;height:clamp(170px,30vw,360px);margin-top:10px;overflow:hidden}
 .sea svg{width:100%;height:100%}
 .waves path{animation:drift 9s linear infinite}
 .waves path:nth-child(2){animation-duration:13s}
@@ -249,6 +250,7 @@ footer a{color:#7c849c}
   .controls{flex-direction:column;align-items:stretch}
   .modes button{flex:1 1 auto}
   .baubles{opacity:.55;width:44vw}
+  .tag{font-size:15px;padding-right:16px}
   .vbow{width:110px;top:-34px}
   .vrib.v{width:24px}.vrib.h{height:24px}
 }
@@ -336,9 +338,9 @@ footer a{color:#7c849c}
         <radialGradient id="moon" cx="50%" cy="50%"><stop offset="0" stop-color="#fffbe9"/><stop offset=".6" stop-color="#ffe7a8" stop-opacity=".35"/><stop offset="1" stop-color="#ffe7a8" stop-opacity="0"/></radialGradient>
         <linearGradient id="refl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7a8" stop-opacity=".5"/><stop offset="1" stop-color="#ffe7a8" stop-opacity="0"/></linearGradient>
       </defs>
-      <circle cx="960" cy="80" r="70" fill="url(#moon)"/><circle cx="960" cy="80" r="26" fill="#fff6dc"/>
+      <circle cx="860" cy="80" r="70" fill="url(#moon)"/><circle cx="860" cy="80" r="26" fill="#fff6dc"/>
       <rect x="0" y="210" width="1200" height="150" fill="url(#seag)"/>
-      <g fill="#ffe7a8" class="twinkle" style="animation-duration:3s"><ellipse cx="960" cy="222" rx="34" ry="2" opacity=".7"/><ellipse cx="955" cy="240" rx="46" ry="2.2" opacity=".5"/><ellipse cx="968" cy="262" rx="56" ry="2.4" opacity=".35"/><ellipse cx="958" cy="290" rx="70" ry="2.6" opacity=".22"/><ellipse cx="964" cy="324" rx="84" ry="3" opacity=".12"/></g>
+      <g fill="#ffe7a8" class="twinkle" style="animation-duration:3s"><ellipse cx="860" cy="222" rx="34" ry="2" opacity=".7"/><ellipse cx="855" cy="240" rx="46" ry="2.2" opacity=".5"/><ellipse cx="868" cy="262" rx="56" ry="2.4" opacity=".35"/><ellipse cx="858" cy="290" rx="70" ry="2.6" opacity=".22"/><ellipse cx="864" cy="324" rx="84" ry="3" opacity=".12"/></g>
       <g class="waves" stroke="#2a4a7a" fill="none" stroke-width="2" stroke-linecap="round">
         <path d="M0 228 q30 -6 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0" stroke-opacity=".7"/>
         <path d="M0 262 q30 -8 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0" stroke-opacity=".5"/>
